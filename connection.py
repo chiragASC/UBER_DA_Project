@@ -3,7 +3,7 @@ import uuid
 import json
 from datetime import datetime, timedelta
 from faker import Faker
-from azure.eventhub import EventHubProducerClient, EventData
+from azure.eventhub import EventHubProducerClient, EventData, TransportType
 import logging
 from dotenv import load_dotenv
 load_dotenv()  # Load environment variables from .env file
@@ -24,7 +24,8 @@ def send_to_event_hub(ride_data=None, batch_size=1):
         # Initialize Event Hub Producer Client
         producer = EventHubProducerClient.from_connection_string(
             CONNECTION_STRING,
-            eventhub_name=EVENT_HUBNAME
+            eventhub_name=EVENT_HUBNAME,
+            transport_type=TransportType.AmqpOverWebsocket
         )
         
         # Prepare ride records
